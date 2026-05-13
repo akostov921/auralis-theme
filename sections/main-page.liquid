@@ -1,0 +1,21 @@
+<article class="au-page-cms au-section">
+  <div class="au-page au-page--narrow">
+    <header>
+      <span class="au-eyebrow">Page</span>
+      <h1 class="au-display">{{ page.title }}</h1>
+    </header>
+    <div class="au-rule"></div>
+    <div class="au-page-cms__body">{{ page.content }}</div>
+  </div>
+</article>
+
+{% stylesheet %}
+.au-page-cms__body { font-size: 1.0625rem; line-height: 1.7; color: var(--au-ink-soft); }
+.au-page-cms__body h2 { font-family: var(--au-serif); font-size: var(--au-fs-h2); margin-top: var(--au-space-7); margin-bottom: var(--au-space-3); color: var(--au-ink); }
+.au-page-cms__body h3 { font-family: var(--au-serif); font-size: var(--au-fs-h3); margin-top: var(--au-space-5); margin-bottom: var(--au-space-3); color: var(--au-ink); }
+.au-page-cms__body p { margin-bottom: var(--au-space-4); }
+.au-page-cms__body img { margin-block: var(--au-space-5); }
+.au-page-cms__body a { color: var(--au-accent); border-bottom: 1px solid currentColor; }
+{% endstylesheet %}
+
+{% schema %}{ "name": "Page", "tag": "section" }{% endschema %}

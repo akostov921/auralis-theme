@@ -1,0 +1,53 @@
+{%- comment %} Composition: collection.asymmetric-tiles.5-shape — repeating ABCDE rhythm
+   Different from Storynest (editorial-mixed) + Margin (masonry) + Puffypaw (uniform-4).
+{% endcomment -%}
+<section class="au-coll au-section" data-section-id="{{ section.id }}">
+  <div class="au-page">
+    <header class="au-coll__head">
+      <span class="au-eyebrow">Collection</span>
+      <h1 class="au-display">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}<p class="au-lead">{{ collection.description }}</p>{%- endif -%}
+    </header>
+    <div class="au-rule"></div>
+    {%- if collection.products.size > 0 -%}
+      {%- paginate collection.products by 30 -%}
+        <div class="au-coll__asym">
+          {%- for product in collection.products -%}
+            {%- assign slot_index = forloop.index0 | modulo: 5 -%}
+            {%- case slot_index -%}{%- when 0 -%}{%- assign slot = 'a' -%}{%- when 1 -%}{%- assign slot = 'b' -%}{%- when 2 -%}{%- assign slot = 'c' -%}{%- when 3 -%}{%- assign slot = 'd' -%}{%- else -%}{%- assign slot = 'e' -%}{%- endcase -%}
+            <a class="au-asym__tile au-asym__tile--{{ slot }} au-reveal" href="{{ product.url }}">
+              {%- if product.featured_image -%}{%- assign cat = product.title | escape -%}{{ product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: cat }}
+              {%- else -%}<div style="width:100%;height:100%;background:linear-gradient(135deg,var(--au-sage),var(--au-clay));"></div>{%- endif -%}
+              <span class="au-asym__label">{{ product.title }} · {{ product.price | money_without_trailing_zeros }}</span>
+            </a>
+          {%- endfor -%}
+        </div>
+        {%- if paginate.pages > 1 -%}
+          <nav class="au-coll__pager">{%- if paginate.previous -%}<a class="au-link" href="{{ paginate.previous.url }}">← Previous</a>{%- endif -%}<span class="au-eyebrow">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>{%- if paginate.next -%}<a class="au-link" href="{{ paginate.next.url }}">Next →</a>{%- endif -%}</nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- else -%}
+      <p class="au-coll__empty">Empty for now. <a class="au-link" href="{{ routes.all_products_collection_url }}">Browse all</a></p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.au-coll__head { display: grid; gap: var(--au-space-3); padding-bottom: var(--au-space-3); }
+.au-coll__asym { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 240px; gap: var(--au-space-3); margin-top: var(--au-space-5); }
+.au-asym__tile { position: relative; overflow: hidden; border-radius: var(--au-radius); display: block; background: var(--au-bg-2); }
+.au-asym__tile img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--au-dur-slow) var(--au-ease); }
+.au-asym__tile:hover img { transform: scale(1.03); }
+.au-asym__tile--a { grid-column: span 2; }
+.au-asym__tile--b { grid-column: span 2; grid-row: span 2; }
+.au-asym__tile--c { grid-column: span 2; }
+.au-asym__tile--d { grid-column: span 3; }
+.au-asym__tile--e { grid-column: span 1; grid-row: span 2; }
+.au-asym__label { position: absolute; left: var(--au-space-3); bottom: var(--au-space-3); background: rgba(251, 246, 236, 0.94); padding: 0.3rem 0.7rem; border-radius: var(--au-radius); font-size: var(--au-fs-xs); backdrop-filter: blur(8px); font-weight: 500; }
+.au-coll__pager { display: flex; justify-content: space-between; align-items: center; margin-top: var(--au-space-7); padding-top: var(--au-space-4); border-top: 1px solid var(--au-rule); }
+.au-coll__empty { padding-block: var(--au-space-8); text-align: center; color: var(--au-ink-soft); }
+@media (max-width: 880px) { .au-coll__asym { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+  .au-asym__tile--a, .au-asym__tile--b, .au-asym__tile--c, .au-asym__tile--d, .au-asym__tile--e { grid-column: auto; grid-row: auto; }
+}
+{% endstylesheet %}
+{% schema %}{ "name": "Collection", "tag": "section" }{% endschema %}

@@ -1,0 +1,27 @@
+<section class="au-news au-section" data-section-id="{{ section.id }}">
+  <div class="au-page au-page--narrow au-news__inner au-reveal">
+    <span class="au-eyebrow">{{ section.settings.eyebrow }}</span>
+    <h2 class="au-h1 au-italic">{{ section.settings.heading }}</h2>
+    <p class="au-lead">{{ section.settings.body }}</p>
+    {%- form 'customer', class: 'au-news__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="au-vh" for="au-news-email">Email</label>
+      <input id="au-news-email" class="au-input" type="email" name="contact[email]" placeholder="you@example.com" required>
+      <button type="submit" class="au-link">Subscribe</button>
+      {%- if form.posted_successfully? -%}<p class="au-news__msg">You're in. We send one slow letter each fortnight.</p>{%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+{% stylesheet %}
+.au-news { background: var(--au-bg-2); }
+.au-news__inner { display: grid; gap: var(--au-space-3); text-align: left; }
+.au-news__form { display: grid; grid-template-columns: 1fr auto; gap: var(--au-space-3); align-items: end; margin-top: var(--au-space-4); max-width: 480px; }
+.au-news__msg { grid-column: 1 / -1; color: var(--au-sage-deep); font-size: var(--au-fs-sm); }
+{% endstylesheet %}
+{% schema %}
+{ "name": "Newsletter", "tag": "section", "settings": [
+  { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Newsletter" },
+  { "type": "text", "id": "heading", "label": "Heading", "default": "Subscribe." },
+  { "type": "textarea", "id": "body", "label": "Body", "default": "Notes on formulation, founder reflections, the occasional discount. We send rarely; we never sell your address." }
+], "presets": [{ "name": "Newsletter" }] }
+{% endschema %}

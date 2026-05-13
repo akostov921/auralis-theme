@@ -1,0 +1,74 @@
+<section class="au-cart au-section" data-section-id="{{ section.id }}">
+  <div class="au-page au-page--narrow">
+    <header><span class="au-eyebrow">Basket</span><h1 class="au-h1">Cart</h1></header>
+    <div class="au-rule"></div>
+    {%- if cart.item_count > 0 -%}
+      {%- form 'cart', cart -%}
+        <ul class="au-cart__items">
+          {%- for item in cart.items -%}
+            <li class="au-cart__row" data-key="{{ item.key }}">
+              <a href="{{ item.url }}" class="au-cart__media">
+                {%- if item.image -%}{{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: item.title | escape }}{%- else -%}<span>—</span>{%- endif -%}
+              </a>
+              <div class="au-cart__meta">
+                <a href="{{ item.url }}" class="au-h3">{{ item.product.title }}</a>
+                {%- if item.product.vendor != blank -%}<small class="au-italic">{{ item.product.vendor }}</small>{%- endif -%}
+                {%- if item.variant.title != 'Default Title' -%}<small>{{ item.variant.title }}</small>{%- endif -%}
+              </div>
+              <div class="au-cart__qty">
+                <input type="number" name="updates[{{ item.key }}]" value="{{ item.quantity }}" min="0" aria-label="Quantity">
+                <a href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity=0" class="au-cart__remove">Remove</a>
+              </div>
+              <div class="au-cart__price">{{ item.final_line_price | money_without_trailing_zeros }}</div>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <footer class="au-cart__foot">
+          <div class="au-cart__subtotal">
+            <span class="au-eyebrow">Subtotal</span>
+            <strong class="au-h2">{{ cart.total_price | money_with_currency }}</strong>
+            <small>Tax and shipping calculated at checkout.</small>
+          </div>
+          <div class="au-cart__actions">
+            <button type="submit" name="update" class="au-btn au-btn--ghost">Update</button>
+            <button type="submit" name="checkout" class="au-btn">Checkout</button>
+          </div>
+        </footer>
+      {%- endform -%}
+    {%- else -%}
+      <div class="au-cart__empty">
+        <p class="au-display">An empty page.</p>
+        <p class="au-lead">It has its own beauty, but you probably wanted books.</p>
+        <a class="au-link" href="{{ routes.all_products_collection_url }}">Read shop</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.au-cart__items { list-style: none; padding: 0; margin: 0; }
+.au-cart__row {
+  display: grid; grid-template-columns: 80px 1fr auto auto;
+  gap: var(--au-space-4);
+  padding-block: var(--au-space-4);
+  border-bottom: 1px solid var(--au-rule);
+  align-items: center;
+}
+.au-cart__media img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--au-paper-2); }
+.au-cart__media span { display: grid; place-items: center; aspect-ratio: 3/4; background: var(--au-paper-2); font-family: var(--au-serif); }
+.au-cart__meta { display: grid; gap: var(--au-space-1); }
+.au-cart__meta a { color: inherit; }
+.au-cart__meta small { color: var(--au-ink-muted); font-size: var(--au-fs-sm); }
+.au-cart__qty input { width: 60px; padding: 0.3rem; border: 1px solid var(--au-rule); font: inherit; text-align: center; }
+.au-cart__qty { display: grid; gap: var(--au-space-1); justify-items: end; }
+.au-cart__remove { color: var(--au-ink-muted); font-size: var(--au-fs-xs); text-decoration: underline; }
+.au-cart__price { font-family: var(--au-serif); font-size: 1.125rem; }
+.au-cart__foot { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: var(--au-space-4); margin-top: var(--au-space-5); }
+.au-cart__subtotal { display: grid; gap: var(--au-space-1); }
+.au-cart__subtotal small { color: var(--au-ink-muted); font-size: var(--au-fs-sm); }
+.au-cart__actions { display: flex; gap: var(--au-space-3); }
+.au-cart__empty { text-align: center; padding-block: var(--au-space-9); display: grid; gap: var(--au-space-4); justify-items: center; }
+@media (max-width: 640px) { .au-cart__row { grid-template-columns: 60px 1fr; row-gap: var(--au-space-2); } .au-cart__qty, .au-cart__price { grid-column: 2; } }
+{% endstylesheet %}
+
+{% schema %}{ "name": "Cart", "tag": "section" }{% endschema %}

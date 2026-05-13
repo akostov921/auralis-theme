@@ -1,0 +1,16 @@
+<section class="au-section"><div class="au-page au-page--narrow">
+  <header><span class="au-eyebrow">Account</span><h1 class="au-display">Addresses</h1></header>
+  {%- for address in customer.addresses -%}
+    <article class="au-addr"><p>{{ address | format_address }}</p><a class="au-link" href="{{ address.url }}">Edit</a></article>
+  {%- endfor -%}
+  {%- form 'customer_address', customer.new_address -%}
+    <h2 class="au-h3" style="margin-top: var(--au-space-6);">Add new</h2>
+    <label class="au-eyebrow">First <input class="au-input" name="address[first_name]"></label>
+    <label class="au-eyebrow">Last <input class="au-input" name="address[last_name]"></label>
+    <label class="au-eyebrow">Address <input class="au-input" name="address[address1]"></label>
+    <label class="au-eyebrow">City <input class="au-input" name="address[city]"></label>
+    <label class="au-eyebrow">Country <input class="au-input" name="address[country]"></label>
+    <button type="submit" class="au-btn" style="margin-top: var(--au-space-3);">Save</button>
+  {%- endform -%}
+</div></section>
+<style>.au-addr { padding: var(--au-space-3) 0; border-bottom: 1px solid var(--au-rule); } label { display: grid; gap: 0.25rem; margin: 0.5rem 0; }</style>

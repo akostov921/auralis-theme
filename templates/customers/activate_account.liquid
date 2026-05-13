@@ -1,0 +1,10 @@
+<section class="au-section"><div class="au-page au-page--narrow">
+  <h1 class="au-display">Activate account</h1>
+  <p class="au-lead">Set a password to finish activating your account.</p>
+  {%- form 'activate_customer_password' -%}
+    {{ form.errors | default_errors }}
+    <label class="au-eyebrow">Password <input class="au-input" name="customer[password]" type="password" required></label>
+    <label class="au-eyebrow">Confirm <input class="au-input" name="customer[password_confirmation]" type="password" required></label>
+    <button type="submit" class="au-btn">Activate</button>
+  {%- endform -%}
+</div></section>

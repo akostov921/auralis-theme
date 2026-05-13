@@ -1,0 +1,41 @@
+<section class="au-fcb au-section">
+  <div class="au-page">
+    <div class="au-fcb__grid">
+      <div class="au-fcb__copy">
+        <span class="au-eyebrow">{{ section.settings.eyebrow | default: 'NEW' }}</span>
+        <h2 class="au-h2">{{ section.settings.heading }}</h2>
+        {%- if section.settings.lead != blank -%}<p class="au-lead">{{ section.settings.lead }}</p>{%- endif -%}
+        {%- if section.settings.cta_text != blank -%}<a class="au-btn" href="{{ section.settings.cta_link }}">{{ section.settings.cta_text }}</a>{%- endif -%}
+      </div>
+      <div class="au-fcb__media">
+        {%- if section.settings.image != blank -%}{%- assign falt = section.settings.heading | escape -%}{{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: falt, class: 'au-fcb__img' }}
+        {%- elsif section.settings.fallback_url != blank -%}<img src="{{ section.settings.fallback_url }}" class="au-fcb__img" alt="" width="1400" height="900" loading="lazy">{%- endif -%}
+      </div>
+    </div>
+    {%- assign coll = section.settings.collection -%}
+    {%- if coll.products.size > 0 -%}
+      <div class="au-fcb__products">
+        {%- for product in coll.products limit: 4 -%}{% render 'product-card', product: product %}{%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% stylesheet %}
+.au-fcb__grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: center; margin-bottom: 2.5rem; }
+.au-fcb__copy { display: grid; gap: 1rem; max-width: 44ch; }
+.au-fcb__img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; }
+.au-fcb__products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+@media (max-width: 880px) { .au-fcb__grid { grid-template-columns: 1fr; } .au-fcb__products { grid-template-columns: repeat(2, 1fr); } }
+{% endstylesheet %}
+{% schema %}
+{ "name": "Featured collection band", "tag": "section", "settings": [
+  { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "JUST IN" },
+  { "type": "text", "id": "heading", "label": "Heading", "default": "The fall edit." },
+  { "type": "textarea", "id": "lead", "label": "Lead", "default": "Six new pieces sourced through the season." },
+  { "type": "collection", "id": "collection", "label": "Collection" },
+  { "type": "image_picker", "id": "image", "label": "Image" },
+  { "type": "text", "id": "fallback_url", "label": "Fallback image URL" },
+  { "type": "text", "id": "cta_text", "label": "CTA text", "default": "See the edit" },
+  { "type": "url", "id": "cta_link", "label": "CTA link" }
+], "presets": [{ "name": "Featured collection band" }]}
+{% endschema %}

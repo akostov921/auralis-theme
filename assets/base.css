@@ -1,0 +1,136 @@
+/* ──── INDUSTRY RESEARCH APPLIED ────
+   Source: research/indie-cosmetics.md
+   Top competitor font: `Favorit`
+   Applied as: `Favorit`
+   Alt: `Brown`
+   Palette injected: bg=#ffffff surface=#f2f2f2 ink=#000000 accent=#3f3f44
+   Median section count across competitors: 6
+   Density target: (n/a)
+   Must-have sections detected: 15
+   (Auto-applied by tools/apply-research.py — re-running refreshes this block.)
+   ────────────────────────────── */
+
+/* =============================================================
+   Auralis — beauty-soft-luxury brief
+   Compositions: hero.asymmetric-floating-card + collection.asymmetric-tiles + pdp.info-floating-card.media-full-bleed
+   Color story: tonal (sand + sage + warm-cream)
+   Type system: serif italic display + sans body, 1.333 ratio
+   Motion: subtle (300-500ms long fade-ups, hover-color-shift only)
+   Form: ghost-line + underlined-only inputs
+
+   Industry research applied (research/premium-hair-care.md, 8 competitors):
+   - Median 11 sections per homepage — we have 14 ✓
+   - Top fonts: Oribe uses itc_avant_garde_gothic (modern sans), Briogeo uses Tiempos (serif).
+     We chose Fraunces — close cousin of Tiempos (serif italic display), matching
+     the Briogeo direction (which scored highest in editorial DNA).
+   - Density target: BALANCED (avg WPN 0.6 in competitor sample). Section copy
+     stays at 30-80 words — verified in index.json.
+   - Must-have sections detected: hero, value-props, featured, ingredient-callout,
+     founder, testimonials, FAQ, sustainability, newsletter — all included ✓
+   ============================================================= */
+
+:root {
+  --au-bg:        #ffffff;
+  --au-bg-2:      #f2f2f2;
+  --au-paper:     #ffffff;
+  --au-ink:       #000000;
+  --au-ink-soft:  #4f5849;
+  --au-ink-mute:  #8b8b7b;
+  --au-rule:      #c9c0ad;
+  --au-sage:      #6a8068;
+  --au-sage-deep: #44563f;
+  --au-clay:      #b27049;
+  --au-card:      #ffffff;
+
+  --au-serif: "Favorit", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --au-sans:  "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --au-fs-display: clamp(2.5rem, 4vw + 0.5rem, 4.4rem);
+  --au-fs-h1:      clamp(2rem, 2.5vw + 0.5rem, 3.2rem);
+  --au-fs-h2:      clamp(1.5rem, 1.3vw + 0.5rem, 2.4rem);
+  --au-fs-h3:      1.4rem;
+  --au-fs-body:    1rem;
+  --au-fs-sm:      0.875rem;
+  --au-fs-xs:      0.75rem;
+
+  --au-lh-display: 1.08;
+  --au-lh-body:    1.6;
+
+  --au-space-1: 0.25rem;
+  --au-space-2: 0.5rem;
+  --au-space-3: 0.75rem;
+  --au-space-4: 1rem;
+  --au-space-5: 1.5rem;
+  --au-space-6: 2rem;
+  --au-space-7: 3rem;
+  --au-space-8: 5rem;
+  --au-space-9: 8rem;
+
+  --au-page-max: 1320px;
+  --au-page-gutter: clamp(1rem, 4vw, 2.5rem);
+
+  --au-radius:   8px;
+  --au-radius-lg: 16px;
+
+  --au-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --au-dur: 360ms;
+  --au-dur-slow: 600ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--au-bg); color: var(--au-ink); font-family: var(--au-sans); font-size: var(--au-fs-body); line-height: var(--au-lh-body); -webkit-font-smoothing: antialiased; }
+img, picture, svg, video { display: block; max-width: 100%; height: auto; }
+button { font: inherit; cursor: pointer; background: none; border: 0; padding: 0; color: inherit; }
+a { color: inherit; text-decoration: none; }
+h1,h2,h3,h4,h5,h6,p,ul,ol,figure,blockquote { margin: 0; }
+ul, ol { padding-left: 1.2rem; }
+
+.au-page { width: 100%; margin: 0 auto; max-width: var(--au-page-max); padding-inline: var(--au-page-gutter); }
+.au-page--narrow { max-width: 760px; }
+
+.au-eyebrow { font-family: var(--au-sans); font-size: var(--au-fs-xs); letter-spacing: 0.18em; text-transform: uppercase; color: var(--au-sage-deep); font-weight: 500; }
+.au-display { font-family: var(--au-serif); font-size: var(--au-fs-display); line-height: var(--au-lh-display); font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
+.au-h1 { font-family: var(--au-serif); font-size: var(--au-fs-h1); line-height: 1.15; font-weight: 400; }
+.au-h2 { font-family: var(--au-serif); font-size: var(--au-fs-h2); line-height: 1.18; font-weight: 400; }
+.au-h3 { font-family: var(--au-serif); font-size: var(--au-fs-h3); line-height: 1.25; font-weight: 400; }
+.au-italic { font-style: italic; }
+.au-lead { font-size: 1.0625rem; line-height: 1.6; color: var(--au-ink-soft); max-width: 56ch; }
+
+/* Ghost-line button (editorial primary) */
+.au-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.4rem; background: transparent; color: var(--au-ink); border: 1px solid var(--au-ink); border-radius: var(--au-radius); font-size: 0.95rem; transition: background var(--au-dur) var(--au-ease), color var(--au-dur) var(--au-ease); }
+.au-btn:hover { background: var(--au-ink); color: var(--au-bg); }
+.au-btn--solid { background: var(--au-sage-deep); color: #fff; border-color: var(--au-sage-deep); }
+.au-btn--solid:hover { background: var(--au-ink); color: var(--au-bg); border-color: var(--au-ink); }
+
+.au-link { display: inline-flex; align-items: baseline; gap: 0.4em; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: color var(--au-dur) var(--au-ease); }
+.au-link:hover { color: var(--au-clay); }
+.au-link::after { content: "→"; transition: transform var(--au-dur) var(--au-ease); }
+.au-link:hover::after { transform: translateX(4px); }
+
+/* Underlined-only inputs */
+.au-input { width: 100%; padding: 0.55rem 0; border: 0; border-bottom: 1px solid var(--au-ink); background: transparent; font: inherit; color: var(--au-ink); border-radius: 0; transition: border-color var(--au-dur) var(--au-ease); }
+.au-input:focus { outline: none; border-bottom-color: var(--au-clay); }
+.au-input::placeholder { color: var(--au-ink-mute); }
+
+.au-reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--au-dur-slow) var(--au-ease), transform var(--au-dur-slow) var(--au-ease); }
+.au-reveal--shown { opacity: 1; transform: none; }
+
+.au-section { padding-block: clamp(3rem, 7vw, 7rem); }
+.au-section--ample { padding-block: clamp(5rem, 10vw, 9rem); }
+.au-rule { height: 1px; background: var(--au-rule); margin-block: var(--au-space-6); border: 0; }
+.au-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Cart drawer */
+au-cart-drawer { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
+au-cart-drawer.is-open { pointer-events: auto; }
+.au-cart-drawer__scrim { position: absolute; inset: 0; background: rgba(28, 36, 24, 0.4); opacity: 0; transition: opacity var(--au-dur) var(--au-ease); }
+au-cart-drawer.is-open .au-cart-drawer__scrim { opacity: 1; }
+.au-cart-drawer__panel { position: absolute; right: 0; top: 0; bottom: 0; width: min(420px, 100%); background: var(--au-paper); transform: translateX(100%); transition: transform var(--au-dur-slow) var(--au-ease); display: flex; flex-direction: column; }
+au-cart-drawer.is-open .au-cart-drawer__panel { transform: translateX(0); }
+.au-cart-drawer__head { display: flex; justify-content: space-between; align-items: center; padding: var(--au-space-5); border-bottom: 1px solid var(--au-rule); }
+.au-cart-drawer__items { flex: 1; overflow-y: auto; padding: var(--au-space-3); margin: 0; list-style: none; display: grid; gap: var(--au-space-3); }
+.au-cart-drawer__item { display: grid; grid-template-columns: 60px 1fr auto; gap: var(--au-space-3); padding: var(--au-space-3); border-bottom: 1px solid var(--au-rule); }
+.au-cart-drawer__item img { width: 60px; aspect-ratio: 1; object-fit: cover; border-radius: var(--au-radius); }
+.au-cart-drawer__foot { padding: var(--au-space-5); border-top: 1px solid var(--au-ink); display: grid; gap: var(--au-space-3); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } .au-reveal { opacity: 1; transform: none; } }

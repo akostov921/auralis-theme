@@ -1,0 +1,89 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Auralis",
+        "heading": "Color, considered.",
+        "lead": "Studio-pigmented makeup made for the way you actually live. Vegan, fragrance-free, refillable.",
+        "cta_text": "Shop the range",
+        "cta_link": "/collections/all",
+        "fallback_url": "https://images.unsplash.com/photo-1631214540553-ff5b4dc7d2eb?w=2000&q=85"
+      }
+    },
+    "social_proof_marquee": {
+      "type": "social-proof-marquee"
+    },
+    "value_props_icons": {
+      "type": "value-props-icons"
+    },
+    "featured_collection_band": {
+      "type": "featured-collection-band",
+      "settings": {
+        "eyebrow": "FEATURED",
+        "heading": "Our latest.",
+        "lead": "Hand-picked by the Auralis team.",
+        "cta_text": "Shop all",
+        "cta_link": "/collections/all",
+        "fallback_url": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=1200&q=85"
+      }
+    },
+    "editorial_image_with_text": {
+      "type": "editorial-image-with-text",
+      "settings": {
+        "eyebrow": "ABOUT",
+        "heading": "Made in 100-unit batches.",
+        "body": "<p>We pour every product in a Brooklyn studio. Small batches mean we can keep formulas honest.</p>",
+        "fallback_url": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=1200&q=85",
+        "cta_text": "Read more",
+        "cta_link": "/pages/about"
+      }
+    },
+    "ingredient_callout": {
+      "type": "ingredient-callout",
+      "settings": {
+        "eyebrow": "WHAT'S INSIDE",
+        "heading": "Single-source pigments.",
+        "lead": "Cosmetic-grade mineral pigments from independent producers. Tested on humans, never animals.",
+        "fallback_url": "https://images.unsplash.com/photo-1599733589046-fc06fcf3a40b?w=1000&q=85",
+        "cta_text": "Read the source",
+        "cta_link": "/pages/sourcing"
+      }
+    },
+    "before_after_slider": {
+      "type": "before-after-slider",
+      "settings": {
+        "eyebrow": "RESULTS",
+        "heading": "Visible difference in one wear.",
+        "body": "Independent panel, 40 wearers, 12-hour wear study.",
+        "stat_number": "Real",
+        "stat_label": "From the field study",
+        "before_url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=85",
+        "after_url": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=85"
+      }
+    },
+    "founder_story_split": {
+      "type": "founder-story-split",
+      "settings": {
+        "eyebrow": "OUR STORY",
+        "heading": "Started by a makeup artist.",
+        "copy": "<p>After years of building 15-product kits to get a single look, the founder asked: what if we made the kit?</p>",
+        "sig_name": "Founder",
+        "sig_role": "Founder",
+        "fallback_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1000&q=85",
+        "cta_text": "Read the full story",
+        "cta_link": "/pages/about"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "social_proof_marquee",
+    "value_props_icons",
+    "featured_collection_band",
+    "editorial_image_with_text",
+    "ingredient_callout",
+    "before_after_slider",
+    "founder_story_split"
+  ]
+}

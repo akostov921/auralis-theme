@@ -1,0 +1,38 @@
+<section class="au-blog au-section">
+  <div class="au-page">
+    <header><span class="au-eyebrow">Journal</span><h1 class="au-display">{{ blog.title }}</h1></header>
+    <div class="au-rule"></div>
+    <ul class="au-blog__list">
+      {%- paginate blog.articles by 12 -%}
+        {%- for article in blog.articles -%}
+          <li class="au-blog__item">
+            <a href="{{ article.url }}" class="au-blog__link">
+              {%- if article.image -%}
+                {{ article.image | image_url: width: 800 | image_tag: class: 'au-blog__img', loading: 'lazy', widths: '480,720,800,1200', alt: article.title | escape }}
+              {%- endif -%}
+              <div class="au-blog__meta">
+                <small class="au-eyebrow">{{ article.published_at | date: '%B %-d, %Y' }}</small>
+                <h2 class="au-h2 au-blog__title">{{ article.title }}</h2>
+                <p class="au-blog__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 30 }}</p>
+                <span class="au-link">Read essay</span>
+              </div>
+            </a>
+          </li>
+        {%- endfor -%}
+      {%- endpaginate -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+.au-blog__list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--au-space-8); margin-top: var(--au-space-6); }
+.au-blog__item { padding-bottom: var(--au-space-7); border-bottom: 1px solid var(--au-rule); }
+.au-blog__link { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--au-space-6); color: inherit; }
+.au-blog__img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.au-blog__meta { display: grid; gap: var(--au-space-3); align-content: start; }
+.au-blog__title { margin-top: var(--au-space-1); }
+.au-blog__excerpt { color: var(--au-ink-soft); line-height: 1.6; max-width: 56ch; }
+@media (max-width: 720px) { .au-blog__link { grid-template-columns: 1fr; } }
+{% endstylesheet %}
+
+{% schema %}{ "name": "Blog", "tag": "section" }{% endschema %}

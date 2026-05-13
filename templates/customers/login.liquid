@@ -1,0 +1,12 @@
+<section class="au-section"><div class="au-page au-page--narrow">
+  <header><span class="au-eyebrow">Account</span><h1 class="au-display">Sign in</h1></header>
+  <div class="au-rule"></div>
+  {%- form 'customer_login', class: 'au-auth' -%}
+    {{ form.errors | default_errors }}
+    <label class="au-eyebrow">Email <input class="au-input" name="customer[email]" type="email" required></label>
+    <label class="au-eyebrow">Password <input class="au-input" name="customer[password]" type="password" required></label>
+    <button type="submit" class="au-btn">Sign in</button>
+    <p class="au-auth__alt"><a class="au-link" href="{{ routes.account_recover_url }}">Forgot password</a> · <a class="au-link" href="{{ routes.account_register_url }}">Create account</a></p>
+  {%- endform -%}
+</div></section>
+<style>.au-auth { display: grid; gap: var(--au-space-4); margin-top: var(--au-space-4); } .au-auth label { display: grid; gap: var(--au-space-1); } .au-auth__alt { font-size: var(--au-fs-sm); display: flex; gap: var(--au-space-2); }</style>
